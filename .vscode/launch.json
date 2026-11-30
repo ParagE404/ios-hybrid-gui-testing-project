@@ -8,7 +8,7 @@
       "module": "engine.cli",
       "args": ["run", "benchmark/scenarios/tb-07.yaml", "--config", "hybrid", "--condition", "perturbed",
                "--device", "iPhone 17", "--bundle", "uk.ac.city.parag.Errands",
-               "--log", "experiments/raw/demo.jsonl", "--run-id", "demo-debug"],
+               "--log", ".cache/demo-debug.jsonl"],
       "cwd": "${workspaceFolder}",
       "python": "${workspaceFolder}/.venv/bin/python",
       "justMyCode": true

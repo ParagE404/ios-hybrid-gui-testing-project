@@ -147,10 +147,15 @@ PY
 
 Needs macOS, Xcode 27.1, XcodeGen, an iPhone 17 simulator on iOS 27.0 and Appium 3.8. See the [pinned versions](docs/versions.md) for the driver and model revisions. Boot the simulator and run `appium` in another terminal. The build script installs Errands on the booted simulator.
 
+The example writes telemetry to a fresh directory. The VS Code demo writes to the ignored `.cache/` directory.
+
 ```sh
 python -m pip install -e '.[appium,vlm]'
 apps/testbed/build.sh
-python -m engine.cli run benchmark/scenarios/tb-07.yaml --config hybrid --condition perturbed --device "iPhone 17" --bundle uk.ac.city.parag.Errands
+demo_dir=$(mktemp -d /tmp/ios-gui-demo.XXXXXX)
+python -m engine.cli run benchmark/scenarios/tb-07.yaml --config hybrid --condition perturbed \
+  --device "iPhone 17" --bundle uk.ac.city.parag.Errands --log "$demo_dir/tb-07.jsonl"
+printf 'Demo telemetry: %s\n' "$demo_dir/tb-07.jsonl"
 ```
 
 ## Licence and attribution
