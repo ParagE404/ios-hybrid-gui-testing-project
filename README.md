@@ -40,28 +40,33 @@ pytest -q
 
 ## Regenerate report results
 
-Run this block in the activated environment. It writes CSV, Markdown, PNG and PDF files to a fresh directory and prints its path. The [committed outputs](analysis/out/) provide a reference for comparison.
+Run this block in the activated environment. It writes CSV, Markdown, PNG and PDF files to a fresh directory and prints its path. The plotting commands share a Matplotlib cache inside that directory. The [committed outputs](analysis/out/) provide a reference for comparison.
 
 ```sh
 report_out=$(mktemp -d /tmp/ios-gui-report.XXXXXX)
 report_raw=experiments/raw
 
-python analysis/analyse.py "$report_raw/formal.jsonl" --out "$report_out"
-python analysis/scenario_level.py "$report_raw/formal.jsonl" --out "$report_out"
-python analysis/worked_example.py "$report_raw/formal.jsonl" --out "$report_out"
-python analysis/seq1.py "$report_raw/seq1.jsonl" "$report_raw/seq1_timing.jsonl" \
-  --formal "$report_raw/formal.jsonl" --out "$report_out"
+(
+  export MPLCONFIGDIR="$report_out/.matplotlib"
+  mkdir -p "$MPLCONFIGDIR"
 
-python analysis/sensitivity.py "$report_raw/formal.jsonl" --out "$report_out"
-python analysis/faults.py "$report_raw/faults.jsonl" \
-  --reference "$report_raw/formal.jsonl" --out "$report_out"
-python analysis/inertness.py "$report_raw/fault_inertness.jsonl" \
-  --reference "$report_raw/formal.jsonl" --out "$report_out"
-python analysis/v2.py "$report_raw/heldout.jsonl" --out "$report_out"
-python analysis/inertness.py "$report_raw/heldout_inertness.jsonl" \
-  --reference "$report_raw/formal.jsonl" --name heldout_inertness.md --out "$report_out"
-python analysis/v2.py "$report_raw/heldout.jsonl" --regression "$report_raw/v2_regression.jsonl" \
-  --reference "$report_raw/formal.jsonl" --md v2_regression.md --out "$report_out"
+  python analysis/analyse.py "$report_raw/formal.jsonl" --out "$report_out"
+  python analysis/scenario_level.py "$report_raw/formal.jsonl" --out "$report_out"
+  python analysis/worked_example.py "$report_raw/formal.jsonl" --out "$report_out"
+  python analysis/seq1.py "$report_raw/seq1.jsonl" "$report_raw/seq1_timing.jsonl" \
+    --formal "$report_raw/formal.jsonl" --out "$report_out"
+
+  python analysis/sensitivity.py "$report_raw/formal.jsonl" --out "$report_out"
+  python analysis/faults.py "$report_raw/faults.jsonl" \
+    --reference "$report_raw/formal.jsonl" --out "$report_out"
+  python analysis/inertness.py "$report_raw/fault_inertness.jsonl" \
+    --reference "$report_raw/formal.jsonl" --out "$report_out"
+  python analysis/v2.py "$report_raw/heldout.jsonl" --out "$report_out"
+  python analysis/inertness.py "$report_raw/heldout_inertness.jsonl" \
+    --reference "$report_raw/formal.jsonl" --name heldout_inertness.md --out "$report_out"
+  python analysis/v2.py "$report_raw/heldout.jsonl" --regression "$report_raw/v2_regression.jsonl" \
+    --reference "$report_raw/formal.jsonl" --md v2_regression.md --out "$report_out"
+)
 
 printf 'Report outputs: %s\n' "$report_out"
 ```
