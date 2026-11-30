@@ -2,6 +2,8 @@
 
 Accessibility-first hybrid iOS GUI testing is Parag Dharadhar's MSc Software Engineering project (INM468, City St George's, University of London). Work within this checkout and use `main` as the reference for submission evidence. Use [README.md](README.md) for setup and reproduction, the [decision register](docs/decision-register.md) for rationale and attribution, and the [version record](docs/versions.md) for the evaluated toolchain.
 
+This guide was consolidated on 25 November 2026 and summarises project practices retrospectively.
+
 ## Project map
 
 | Path | What lives there |
