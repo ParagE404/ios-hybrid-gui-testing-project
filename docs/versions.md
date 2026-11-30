@@ -38,5 +38,5 @@
 
 ## Notes
 - Node: an nvm-managed Node v24.16.0 was already present, so `brew install node` from the setup checklist was skipped to avoid two Node installs competing on PATH. Appium therefore lives under `~/.nvm/versions/node/v24.16.0/`; switching nvm Node version will hide it.
-- transformers resolved to a 5.x release. `Qwen2VLForConditionalGeneration`, `AutoProcessor` and `qwen_vl_utils.process_vision_info` import cleanly, but the ShowUI spike has not run yet; if it misbehaves, pinning `transformers<5` is the first thing to try.
-- Full environment snapshot: `pip freeze > docs/requirements-lock.txt` once the spikes pass.
+- The local ShowUI-2B feasibility check and pilot calls are recorded in [decision D-002](decision-register.md#d-002-vlm-hosting-local-showui-2b-on-m4-pro-vs-approved-api-decided-local).
+- Run `python -m pip freeze` in the activated environment to inspect the versions installed in your checkout.
