@@ -6,7 +6,7 @@ JSONL log the engine already writes (and the scenario YAML for the scripted loca
 nothing in the engine, the benchmark or the formal data.
 
 Run it in a second terminal pane BEFORE starting a scenario:
-    python spikes/demo_watch.py experiments/raw/demo.jsonl
+    python spikes/demo_watch.py .cache/demo.jsonl
 Replay a past run instead (for testing, or as a fallback on camera):
     python spikes/demo_watch.py experiments/raw/formal.jsonl --replay --scenario tb-07 --config hybrid --condition perturbed
 """
