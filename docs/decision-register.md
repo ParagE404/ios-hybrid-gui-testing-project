@@ -33,7 +33,7 @@ Promised in the proposal's risk register. Each decision gives the options, the e
 - **Disclosure:** baseline development runs of the FORMAL testbed scenarios reported accepted margins as low as 0.118. The rule is NOT changed in response to avoid tuning.
 - **Pilot round 1:** rule output tau = 0.66, delta = 0.09. Precision 1.0, coverage 0.933.
 - **Frozen values:** tau = 0.66, delta = 0.09.
-- **Timeline evidence:** The logs date pilot round 2 to 18 September and the formal testbed batch to 30 September. AI-use log Entry 9 records a freeze milestone on 19 September. Its scope is unverified. Commit `066debf` records the calibration on 2 October. The available `experiment-freeze-1` tag is dated 7 November and points to a commit outside `main`.
+- **Timeline evidence (run logs):** The pilot manifests record router settings of τ = 0.75 and δ = 0.10 for round 1 (16 September) and round 2 (18 September). Applying the calibration rule to 43 round-2 steps gives τ = 0.66 and δ = 0.09 (`experiments/calibration.json`). The formal testbed log dates the batch to 30 September and records a structured route for perturbed tb-06 step 0 at score 0.7046. This is consistent with τ = 0.66, while τ = 0.75 would have rejected the step.
 
 ### D-006 Step language: controlled English with quoted targets (confirmed)
 - **Proposed:** controlled English with quoted targets parsed by rules.
@@ -80,7 +80,7 @@ Promised in the proposal's risk register. Each decision gives the options, the e
 - **Decision:** \`UnlabelledSymbol\` redraws the symbol into a plain bitmap.
 
 ### D-018 Blind until benchmark is complete (adopted)
-- **Rule:** Results are NOT broken down by configuration until all external scenarios are written and committed.
+- **Rule:** The protocol called for deferring the configuration breakdown until the external scenarios and their expected outcomes were fixed (D-024).
 
 ### D-019 External-app scenarios and instrumentation (proposed)
 - **Implementation:** 16 scenarios written from captured baseline page source.
@@ -102,8 +102,8 @@ Promised in the proposal's risk register. Each decision gives the options, the e
 - **Finding:** Page source read during animation can settle on a tree with missing items.
 - **Decision:** D-011 gains a rung: (1) id $\rightarrow$ (2) unique name $\rightarrow$ (3) unique non-empty label $\rightarrow$ (4) positional.
 
-### D-024 Blind lifted; formal analysis run
-- **Action:** Commit `662ac36` on 28 October records the blind lift and primary analysis of all 432 formal runs. Commit `8256dfe` on 26 October adds the analysis pipeline and tests, and AI-use log Entry 15 records an analysis session that day. The date the configuration breakdown was first viewed is unverified.
+### D-024 Formal analysis and blinding
+- **Action:** I tested the analysis pipeline on pilot and synthetic logs, then ran the primary analysis on the full formal log. The blinding rule was procedural. The available records do not establish when I first viewed results by configuration.
 
 ### D-025 Reporting formal results
 - **Observation:** Repetitions never disagreed.

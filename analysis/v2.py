@@ -197,7 +197,7 @@ def main(argv=None):
           "Completion by scenario class and configuration:\n\n", _md(comp),
           "\nCompletion by configuration and condition:\n\n", _md(comp_cond),
           "\nScenario cells gained or lost by v2 (all repetitions):\n\n", _md(gl),
-          "\nCells (prediction from the scenario file, committed before v2 code):\n\n", _md(cells)]
+          "\nCells (prediction from the scenario file):\n\n", _md(cells)]
 
     if a.regression:
         reg = run_table(F.load_runs(a.regression))

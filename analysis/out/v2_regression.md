@@ -48,7 +48,7 @@ Scenario cells gained or lost by v2 (all repetitions):
 | hybrid-v1 -> hybrid-v2 | h-06 | baseline | gained |
 | hybrid-v1 -> hybrid-v2 | h-06 | perturbed | gained |
 
-Cells (prediction from the scenario file, committed before v2 code):
+Cells (prediction from the scenario file):
 
 | scenario | config | condition | runs | completed | reps_agree | first_failure | scroll_fired | relax_fired | class | predicted_complete | prediction_met |
 |---|---|---|---|---|---|---|---|---|---|---|---|
