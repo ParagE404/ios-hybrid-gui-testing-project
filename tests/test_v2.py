@@ -43,7 +43,7 @@ def test_options_default_off():
 
 
 def test_v1_telemetry_identical_to_frozen_runner():
-    """The golden file was produced by the engine extracted from tag experiment-freeze-1."""
+    """The golden file was produced by the frozen v1 engine."""
     golden = json.loads((ROOT / "tests" / "golden" / "frozen_runner_telemetry.json").read_text())
     now = json.loads(json.dumps(runner_cases.run_cases(), sort_keys=True))
     assert len(golden) == len(now) == 48

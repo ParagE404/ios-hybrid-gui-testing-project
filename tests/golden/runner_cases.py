@@ -2,7 +2,7 @@
 """Fixed fake-backend cases whose telemetry pins the frozen runner's behaviour (D-029).
 
 `python tests/golden/runner_cases.py OUT.json` writes the telemetry of every case with timing fields
-removed. Run it against the engine extracted from tag experiment-freeze-1 to create
+removed. Run it against the frozen v1 engine to create
 frozen_runner_telemetry.json; tests/test_v2.py re-runs the cases on the current engine and requires
 identical output for the v1 configurations.
 """
