@@ -42,6 +42,8 @@ pytest -q
 
 Run this block in the activated environment. It writes CSV, Markdown, PNG and PDF files to a fresh directory and prints its path. The plotting commands share a Matplotlib cache inside that directory. The [committed outputs](analysis/out/) provide a reference for comparison.
 
+The decision register records the [blinding rule](docs/decision-register.md#d-018-blind-until-benchmark-is-complete-adopted), [formal analysis](docs/decision-register.md#d-024-formal-analysis-and-blinding) and [replay validation](docs/decision-register.md#d-027-sensitivity-of-the-frozen-thresholds-and-resolver-weights-post-hoc-extension).
+
 ```sh
 report_out=$(mktemp -d /tmp/ios-gui-report.XXXXXX)
 report_raw=experiments/raw
