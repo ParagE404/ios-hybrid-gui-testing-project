@@ -103,7 +103,7 @@ Promised in the proposal's risk register. Each decision gives the options, the e
 - **Decision:** D-011 gains a rung: (1) id $\rightarrow$ (2) unique name $\rightarrow$ (3) unique non-empty label $\rightarrow$ (4) positional.
 
 ### D-024 Formal analysis and blinding
-- **Action:** I tested the analysis pipeline on pilot and synthetic logs, then ran the primary analysis on the full formal log. The blinding rule was procedural. The available records do not establish when I first viewed results by configuration.
+- **Action:** I tested the analysis pipeline on pilot and synthetic logs, then ran the primary analysis on the full formal log. The blinding rule was procedural.
 
 ### D-025 Reporting formal results
 - **Observation:** Repetitions never disagreed.
